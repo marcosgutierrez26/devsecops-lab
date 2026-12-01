@@ -99,6 +99,7 @@ For usage instructions and syntax validation, see the [Scripts Documentation](do
 - **Day 14 — Automatic Security Updates:** Verified that unattended-upgrades was already patching the server daily (18 → 0 pending security updates) and that the running kernel is the latest installed, documented in `docs/hardening.md`
 - **Day 15\* — Security Check Script and Phase 1 Audit:** Created `scripts/security-check.sh` to verify the Phase 1 hardening, exiting with the number of failed checks (tested by disabling ufw), and ran the final Lynis audit: 58 → 68 and 1 → 0 warnings
 - **Day 16\* — Unit Tests with pytest:** Added 3 pytest tests for the Flask API and `clasificar()`, and proved they catch a boundary bug (`>= 80` changed to `> 80`), documented in `docs/testing.md`
+- **Day 17 — Static Analysis with Bandit:** Scanned the API with Bandit, fixed B104 (binding to all interfaces) by defaulting to `127.0.0.1` and setting `HOST=0.0.0.0` only in Docker, and documented B101 in tests as a false positive
 
 \* Completed on the same date as the previous day.
 

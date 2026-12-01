@@ -26,3 +26,23 @@ Flask's `test_client()` sends requests to the API without starting the server.
 
 Changing `uso >= 80` to `uso > 80` in `clasificar()` made `test_clasificar_levels` fail
 (`assert 'normal' == 'WARNING'`). After reverting the change, all 3 tests pass and pytest exits with `0`.
+
+## Static analysis (Bandit)
+
+    bandit -r app/ -x "*/test_*.py"
+
+### Findings
+| ID | Severity | File | Decision |
+|---|---|---|---|
+| B104 | Medium | `app/app.py` | **Fixed**: binding to `0.0.0.0` made the API reachable from any network interface |
+| B101 | Low | `app/test_app.py` | **False positive**: `assert` is how pytest checks results, and tests are not deployed. Tests are excluded with `-x` |
+
+### Fix for B104
+- `app.py` now reads the host from the `HOST` environment variable and defaults to `127.0.0.1` (local only).
+- The Dockerfile sets `ENV HOST=0.0.0.0`, because inside a container the app must listen on all interfaces.
+  Access from outside is still restricted with `docker run -p 127.0.0.1:5000:5000`.
+
+### Verification
+- Bandit: 0 issues, exit code `0`.
+- pytest: 3 passed.
+- Docker: `curl http://127.0.0.1:5000/` returns `"status": "ok"`.
