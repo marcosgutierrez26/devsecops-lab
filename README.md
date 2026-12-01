@@ -27,9 +27,9 @@ This repository documents my practical journey into DevSecOps. It started with L
 
 ## Technologies
 
-**Current focus:** Linux, Bash, Python, Flask, Git, Docker, and Linux hardening (SSH, ufw, fail2ban, unattended-upgrades, Lynis)
+**Current focus:** Linux, Bash, Python, Flask, Git, Docker, Linux hardening (SSH, ufw, fail2ban, unattended-upgrades, Lynis), and application security (pytest, Bandit, pip-audit)
 
-**Planned:** pytest, Bandit, hadolint, Trivy, GitHub Actions, Gitleaks, pip-audit, Terraform, Checkov, AWS, and Kubernetes
+**Planned:** hadolint, Trivy, GitHub Actions, Gitleaks, Terraform, Checkov, AWS, and Kubernetes
 
 ## Repository Structure
 
@@ -39,7 +39,9 @@ This repository documents my practical journey into DevSecOps. It started with L
     │   ├── .dockerignore
     │   ├── Dockerfile
     │   ├── app.py
-    │   └── requirements.txt
+    │   ├── requirements-dev.txt
+    │   ├── requirements.txt
+    │   └── test_app.py
     ├── config/
     │   ├── fail2ban/
     │   │   └── sshd.local
@@ -49,7 +51,8 @@ This repository documents my practical journey into DevSecOps. It started with L
     │   ├── docker.md
     │   ├── entorno.md
     │   ├── hardening.md
-    │   └── scripts.md
+    │   ├── scripts.md
+    │   └── testing.md
     └── scripts/
         ├── system-info.sh
         ├── filesystem-explorer.sh
@@ -75,7 +78,7 @@ For usage instructions and syntax validation, see the [Scripts Documentation](do
 - [x] Bash and Python scripting for system monitoring
 - [x] Docker fundamentals and a containerized Flask API
 - [x] **Phase 1 — Linux hardening:** SSH, firewall, fail2ban, automatic updates, Lynis audit
-- [ ] **Phase 2 — Application security:** tests with pytest and static analysis with Bandit
+- [ ] **Phase 2 — Application security:** tests with pytest, static analysis with Bandit, and dependency scanning with pip-audit
 - [ ] **Phase 3 — Secure containers:** non-root multi-stage image, hadolint, Trivy
 - [ ] **Phase 4 — CI/CD security gates:** GitHub Actions with Gitleaks, Bandit, pip-audit, and Trivy
 - [ ] **Phase 5 — Secure IaC on AWS:** Terraform, Checkov, OIDC, and Secrets Manager
@@ -100,6 +103,7 @@ For usage instructions and syntax validation, see the [Scripts Documentation](do
 - **Day 15\* — Security Check Script and Phase 1 Audit:** Created `scripts/security-check.sh` to verify the Phase 1 hardening, exiting with the number of failed checks (tested by disabling ufw), and ran the final Lynis audit: 58 → 68 and 1 → 0 warnings
 - **Day 16\* — Unit Tests with pytest:** Added 3 pytest tests for the Flask API and `clasificar()`, and proved they catch a boundary bug (`>= 80` changed to `> 80`), documented in `docs/testing.md`
 - **Day 17 — Static Analysis with Bandit:** Scanned the API with Bandit, fixed B104 (binding to all interfaces) by defaulting to `127.0.0.1` and setting `HOST=0.0.0.0` only in Docker, and documented B101 in tests as a false positive
+- **Day 18\* — Dependency Scanning with pip-audit:** Scanned `app/requirements.txt` with no known vulnerabilities, and verified detection with old Flask and Jinja2 versions (14 vulnerabilities, exit code 1)
 
 \* Completed on the same date as the previous day.
 
@@ -109,6 +113,7 @@ For usage instructions and syntax validation, see the [Scripts Documentation](do
 - [Scripts Documentation](docs/scripts.md)
 - [Docker Notes](docs/docker.md)
 - [Linux Hardening](docs/hardening.md)
+- [Testing and Security Scans](docs/testing.md)
 
 ---
 
