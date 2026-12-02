@@ -46,3 +46,11 @@ Changing `uso >= 80` to `uso > 80` in `clasificar()` made `test_clasificar_level
 - Bandit: 0 issues, exit code `0`.
 - pytest: 3 passed.
 - Docker: `curl http://127.0.0.1:5000/` returns `"status": "ok"`.
+
+## Dependency scanning (pip-audit)
+
+    pip-audit -r app/requirements.txt
+
+- Result: **No known vulnerabilities found** (exit code `0`)
+- Test with old versions (`Flask==2.2.4`, `Jinja2==3.1.2`): **14 known vulnerabilities**, exit code `1`
+  The fix versions (Flask 3.1.3, Jinja2 3.1.6) are the ones pinned in `app/requirements.txt

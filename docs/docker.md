@@ -50,3 +50,16 @@ The percentage differs slightly because the formulas differ:
 - Flask development server in use, gunicorn not configured yet
 - The VM runs Python 3.14 while the image uses 3.13
 - Docker uses the legacy builder because `buildx` is not installed
+
+## Production server (gunicorn)
+
+Flask's built-in server prints `WARNING: This is a development server` and is not meant for production.
+The image now runs the API with gunicorn:
+
+    CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "app:app"]
+
+- `--workers 2`: two processes handle requests in parallel; the master process restarts them if they fail
+- `0.0.0.0` is only inside the container. Access from the host is still restricted with
+  `docker run -p 127.0.0.1:5000:5000`
+- `gunicorn==27.0.1` is pinned in `app/requirements.txt` (pip-audit: no known vulnerabilities)
+- Known issue for Phase 3: the container still runs as `root`
