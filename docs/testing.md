@@ -54,3 +54,13 @@ Changing `uso >= 80` to `uso > 80` in `clasificar()` made `test_clasificar_level
 - Result: **No known vulnerabilities found** (exit code `0`)
 - Test with old versions (`Flask==2.2.4`, `Jinja2==3.1.2`): **14 known vulnerabilities**, exit code `1`
   The fix versions (Flask 3.1.3, Jinja2 3.1.6) are the ones pinned in `app/requirements.txt
+
+## Test coverage (pytest-cov)
+
+    pytest app/ --cov=app --cov-report=term-missing --cov-fail-under=90
+
+- Coverage of `app/app.py`: **95%**. The only line not covered is `app.run(...)`, which starts
+  Flask's development server and is not used by the tests or by Docker (gunicorn).
+- Test files are excluded from the measurement in `.coveragerc` (`omit = */test_*.py`).
+- `--cov-fail-under=90` makes pytest fail if coverage drops below 90%.
+  Tested with `--cov-fail-under=99`: the 3 tests passed, but pytest failed with exit code `1`.

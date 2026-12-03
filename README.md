@@ -105,6 +105,7 @@ For usage instructions and syntax validation, see the [Scripts Documentation](do
 - **Day 17 — Static Analysis with Bandit:** Scanned the API with Bandit, fixed B104 (binding to all interfaces) by defaulting to `127.0.0.1` and setting `HOST=0.0.0.0` only in Docker, and documented B101 in tests as a false positive
 - **Day 18\* — Dependency Scanning with pip-audit:** Scanned `app/requirements.txt` with no known vulnerabilities, and verified detection with old Flask and Jinja2 versions (14 vulnerabilities, exit code 1)
 - **Day 19 — Production Server with gunicorn:** Replaced Flask's development server with gunicorn (2 workers) in the Docker image, pinned it in `requirements.txt` and checked it with pip-audit
+- **Day 20 — Test Coverage with pytest-cov:** Measured 95% coverage of the API, excluded test files with `.coveragerc` and set a 90% minimum that makes pytest fail below it
 
 \* Completed on the same date as the previous day.
 
