@@ -106,6 +106,7 @@ For usage instructions and syntax validation, see the [Scripts Documentation](do
 - **Day 18\* — Dependency Scanning with pip-audit:** Scanned `app/requirements.txt` with no known vulnerabilities, and verified detection with old Flask and Jinja2 versions (14 vulnerabilities, exit code 1)
 - **Day 19 — Production Server with gunicorn:** Replaced Flask's development server with gunicorn (2 workers) in the Docker image, pinned it in `requirements.txt` and checked it with pip-audit
 - **Day 20 — Test Coverage with pytest-cov:** Measured 95% coverage of the API, excluded test files with `.coveragerc` and set a 90% minimum that makes pytest fail below it
+- **Day 21 — Security Headers and Error Handling:** Added security headers to every response, returned 404/405/500 errors as JSON without internal details, and covered both with 3 new tests
 
 \* Completed on the same date as the previous day.
 

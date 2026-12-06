@@ -64,3 +64,24 @@ Changing `uso >= 80` to `uso > 80` in `clasificar()` made `test_clasificar_level
 - Test files are excluded from the measurement in `.coveragerc` (`omit = */test_*.py`).
 - `--cov-fail-under=90` makes pytest fail if coverage drops below 90%.
   Tested with `--cov-fail-under=99`: the 3 tests passed, but pytest failed with exit code `1`.
+
+## Security headers and error handling
+
+Before the change, `curl -i` showed `Server: Werkzeug/3.1.9 Python/3.14.4`, no security headers,
+and an HTML page for 404 errors.
+
+`app.py` now adds these headers to every response (`@app.after_request`):
+
+| Header | Value | Purpose |
+|---|---|---|
+| `X-Content-Type-Options` | `nosniff` | The browser does not guess the content type |
+| `X-Frame-Options` | `DENY` | The API cannot be embedded in another page (clickjacking) |
+| `Content-Security-Policy` | `default-src 'none'; frame-ancestors 'none'` | Nothing is loaded from the responses |
+| `Referrer-Policy` | `no-referrer` | The previous page is not sent |
+| `Cache-Control` | `no-store` | Responses are not cached |
+
+Errors 404, 405 and 500 return JSON (`{"error": "..."}`) without internal details.
+
+### Verification
+- 3 new tests: security headers, 404 and 405 in JSON. 6 passed, coverage 94.6%, Bandit: 0 issues.
+- In Docker (gunicorn), the `Server` header is just `gunicorn`, without versions.
